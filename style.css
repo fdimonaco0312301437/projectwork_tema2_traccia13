@@ -1,0 +1,326 @@
+/* === RESET e BASE === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f6f9;
+  color: #1a1a2e;
+  padding: 20px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 24px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+header p {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  border: 1px solid #e0e0e0;
+}
+
+.card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #1a1a2e;
+}
+
+/* ===== SELECT ===== */
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background: #f9f9f9;
+  color: #1a1a2e;
+}
+
+/* ===== SLIDER ===== */
+input[type="range"] {
+  width: 100%;
+  margin-bottom: 10px;
+  accent-color: #1a1a2e;
+}
+
+#prob-label, #dan-label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.description {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* ===== RISULTATO ===== */
+.result {
+  text-align: center;
+  transition: background 0.3s, border 0.3s;
+}
+
+#result-r {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 10px 0 6px;
+}
+
+#result-level {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+#result-action {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ===== COLORI RISULTATO ===== */
+.risk-low {
+  background-color: #eaf3de;
+  border-color: #639922;
+  color: #27500a;
+}
+
+.risk-medium {
+  background-color: #faeeda;
+  border-color: #ba7517;
+  color: #633806;
+}
+
+.risk-high {
+  background-color: #fcebeb;
+  border-color: #e24b4a;
+  color: #791f1f;
+}
+
+.risk-very-high {
+  background-color: #f7c1c1;
+  border-color: #a32d2d;
+  color: #501313;
+}
+
+/* ===== BOTTONI ===== */
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #f0f0f0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  padding: 10px 0;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  header h1 {
+    font-size: 18px;
+  }
+
+  #result-r {
+    font-size: 40px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}
+
+/* ===== MATRICE ===== */
+#matrice {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: center;
+}
+
+#matrice th {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 4px;
+  color: #666;
+}
+
+#matrice td {
+  padding: 10px 4px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#matrice td.risk-low      { background: #eaf3de; color: #27500a; }
+#matrice td.risk-medium   { background: #faeeda; color: #633806; }
+#matrice td.risk-high     { background: #fcebeb; color: #791f1f; }
+#matrice td.risk-very-high{ background: #f7c1c1; color: #501313; }
+
+#matrice td.cella-attiva {
+  outline: 3px solid #1a1a2e;
+  outline-offset: -2px;
+}
+
+/* ===== MATRICE ===== */
+.matrice-wrapper {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+#matrice {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  text-align: center;
+  font-size: 13px;
+}
+
+#matrice thead th {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  padding: 4px 2px;
+}
+
+#matrice tbody th {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  padding: 4px 6px;
+  text-align: right;
+}
+
+#matrice td {
+  padding: 12px 4px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  width: 25%;
+}
+
+#matrice td.risk-low       { background: #eaf3de; color: #27500a; }
+#matrice td.risk-medium    { background: #faeeda; color: #633806; }
+#matrice td.risk-high      { background: #fcebeb; color: #791f1f; }
+#matrice td.risk-very-high { background: #f7c1c1; color: #501313; }
+
+#matrice td.cella-attiva {
+  outline: 3px solid #1a1a2e;
+  outline-offset: -3px;
+}
+
+/* ===== QR CODE ===== */
+#sezione-qr {
+  text-align: center;
+}
+
+#qrcode {
+  margin: 16px auto;
+  display: inline-block;
+}
+
+#qrcode canvas,
+#qrcode img {
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  padding: 8px;
+}
+
+/* ===== STAMPA ===== */
+@media print {
+  @page {
+    margin: 1cm;
+    size: A4 portrait;
+  }
+
+  body {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 10px;
+  }
+
+  header {
+    text-align: center;
+    background-color: #1a1a2e !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header h1 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .buttons {
+    display: none;
+  }
+
+  #matrice {
+    width: 100%;
+    font-size: 11px;
+  }
+
+  #matrice td {
+    padding: 6px 2px;
+  }
+
+  #matrice td,
+  .result {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
