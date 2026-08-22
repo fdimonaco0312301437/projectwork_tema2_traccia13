@@ -55,12 +55,12 @@ function aggiorna() {
 
   const card = document.getElementById("result-card");
   card.className = "card result " + rischio.classe;
-  aggiornaMatrice(p, d);
 
   // Aggiorna la matrice
   aggiornaMatrice(p, d);
 }
 
+// MATRICE
 function aggiornaMatrice(curP, curD) {
   const tbody = document.getElementById("matrice-body");
   tbody.innerHTML = "";
@@ -68,10 +68,10 @@ function aggiornaMatrice(curP, curD) {
   for (let p = 4; p >= 1; p--) {
     const riga = document.createElement("tr");
 
-    // Etichetta riga
-    const th = document.createElement("th");
-    th.textContent = "P" + p;
-    riga.appendChild(th);
+    // etichetta riga (P4, P3, P2, P1)
+    const etichetta = document.createElement("th");
+    etichetta.textContent = "P" + p;
+    riga.appendChild(etichetta);
 
     for (let d = 1; d <= 4; d++) {
       const r = p * d;
@@ -79,9 +79,8 @@ function aggiornaMatrice(curP, curD) {
       const rischio = getLivelloRischio(r);
 
       cella.textContent = r;
-      cella.className   = rischio.classe;
+      cella.className = rischio.classe;
 
-      // Evidenzia la cella corrente
       if (p === curP && d === curD) {
         cella.classList.add("cella-attiva");
       }
@@ -126,36 +125,5 @@ function stampaPDF() {
 document.getElementById("prob-slider").addEventListener("input", aggiorna);
 document.getElementById("dan-slider").addEventListener("input", aggiorna);
 
-// MATRICE
-function aggiornaMatrice(curP, curD) {
-  const tbody = document.getElementById("matrice-body");
-  tbody.innerHTML = "";
-
-  for (let p = 4; p >= 1; p--) {
-    const riga = document.createElement("tr");
-
-    // etichetta riga (P4, P3, P2, P1)
-    const etichetta = document.createElement("th");
-    etichetta.textContent = "P" + p;
-    riga.appendChild(etichetta);
-
-    for (let d = 1; d <= 4; d++) {
-      const r = p * d;
-      const cella = document.createElement("td");
-      const rischio = getLivelloRischio(r);
-
-      cella.textContent = r;
-      cella.className = rischio.classe;
-
-      if (p === curP && d === curD) {
-        cella.classList.add("cella-attiva");
-      }
-
-      riga.appendChild(cella);
-    }
-
-    tbody.appendChild(riga);
-  }
-}
 aggiorna();
 generaQRCode();
