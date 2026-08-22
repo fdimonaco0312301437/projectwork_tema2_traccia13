@@ -180,38 +180,6 @@ footer {
 }
 
 /* ===== MATRICE ===== */
-#matrice {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  text-align: center;
-}
-
-#matrice th {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 8px 4px;
-  color: #666;
-}
-
-#matrice td {
-  padding: 10px 4px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-#matrice td.risk-low      { background: #eaf3de; color: #27500a; }
-#matrice td.risk-medium   { background: #faeeda; color: #633806; }
-#matrice td.risk-high     { background: #fcebeb; color: #791f1f; }
-#matrice td.risk-very-high{ background: #f7c1c1; color: #501313; }
-
-#matrice td.cella-attiva {
-  outline: 3px solid #1a1a2e;
-  outline-offset: -2px;
-}
-
-/* ===== MATRICE ===== */
 .matrice-wrapper {
   overflow-x: auto;
   margin-top: 12px;
