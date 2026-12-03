@@ -1,98 +1,100 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang = "it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calcolatore Fattore di Rischio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset = "UTF-8">
+  <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+  <title> Calcolatore Fattore di Rischio </title>
+  <link rel = "stylesheet" href = "style.css">
 </head>
 <body>
 
   <header>
-    <h1>Calcolatore del Fattore di Rischio</h1>
-    <p>D.Lgs. 81/2008 — Testo Unico sulla Sicurezza sul Lavoro</p>
+    <h1> Calcolatore del Fattore di Rischio </h1>
+    <p> D.Lgs. 81/2008 — Testo Unico sulla Sicurezza sul Lavoro </p>
   </header>
 
   <main>
 
     <!-- SEZIONE 1: scelta del pericolo -->
-    <section class="card">
-      <h2>1. Categoria di pericolo</h2>
-      <select id="hazard">
-        <option value="">— Seleziona una categoria —</option>
-        <optgroup label="Rischi">
-          <option>Fisici</option>
-          <option>Chimici</option>
-          <option>Meccanici</option>
-          <option>Organizzativi</option>
+    <section class = "card">
+      <h2> 1. Categoria di pericolo </h2>
+      <select id = "hazard">
+        <option value = ""> — Seleziona una categoria — </option>
+        <optgroup label = "Rischi">
+          <option> Fisici </option>
+          <option> Chimici </option>
+          <option> Meccanici </option>
+          <option> Organizzativi </option>
         </optgroup>
       </select>
     </section>
 
     <!-- SEZIONE 2: probabilità -->
-    <section class="card">
-      <h2>2. Probabilità (P)</h2>
-      <input type="range" min="1" max="4" step="1" value="1" id="prob-slider">
-      <p id="prob-label">1 — Improbabile</p>
-      <p id="prob-desc" class="description"></p>
+    <section class = "card">
+      <h2> 2. Probabilità (P) </h2>
+      <input type = "range" min = "1" max = "4" step = "1" value = "1" id = "prob-slider">
+      <p id = "prob-label"> 1 — Improbabile </p>
+      <p id = "prob-desc" class = "description"> </p>
     </section>
 
     <!-- SEZIONE 3: danno -->
-    <section class="card">
-      <h2>3. Entità del danno (D)</h2>
-      <input type="range" min="1" max="4" step="1" value="1" id="dan-slider">
-      <p id="dan-label">1 — Lieve</p>
-      <p id="dan-desc" class="description"></p>
+    <section class = "card">
+      <h2> 3. Entità del danno (D) </h2>
+      <input type = "range" min = "1" max = "4" step = "1" value = "1" id = "dan-slider">
+      <p id = "dan-label"> 1 — Lieve </p>
+      <p id = "dan-desc" class = "description"> </p>
     </section>
 
     <!-- SEZIONE 4: risultato -->
-    <section id="result-card" class="card result">
-      <h2>Risultato</h2>
-      <div id="result-r">R = 1</div>
-      <div id="result-level">Rischio Basso</div>
-      <p id="result-action"></p>
+    <section id = "result-card" class = "card result">
+      <h2> 4. Risultato </h2>
+      <div id = "result-r"> R = 1 </div>
+      <div id = "result-level"> Rischio Basso </div>
+      <p id = "result-action"> </p>
     </section>
 
     <!-- SEZIONE 5: matrice di rischio -->
-<section class="card">
-  <h2>4. Matrice di rischio</h2>
-  <p class="description" style="margin-bottom: 14px;">La cella evidenziata in blu corrisponde ai valori attualmente selezionati.</p>
-  <table id="matrice">
+<section class = "card">
+  <h2> 5. Matrice di rischio </h2>
+  <p class = "description" style = "margin-bottom: 14px;"> La cella evidenziata in blu corrisponde ai valori attualmente selezionati. </p>
+  <div class = "matrice-wrapper"> 
+  <table id = "matrice"> 
     <thead>
       <tr>
-        <th></th>
-        <th>D1<br>Lieve</th>
-        <th>D2<br>Moderato</th>
-        <th>D3<br>Grave</th>
-        <th>D4<br>Gravissimo</th>
+        <th> </th>
+        <th> D1 <br> Lieve </th>
+        <th> D2 <br> Moderato </th>
+        <th> D3 <br> Grave </th>
+        <th> D4 <br> Gravissimo </th>
       </tr>
     </thead>
-    <tbody id="matrice-body">
+    <tbody id = "matrice-body">
     </tbody>
-  </table>
-</section>
+  </table>  
+  </div>
+  </section>
 
-<!-- QR code -->
-<section class="card" id="sezione-qr">
-  <h2>5. Accesso rapido da smartphone</h2>
-  <p class="description">Inquadra il QR code con la fotocamera del telefono per aprire questa pagina direttamente.</p>
-  <div id="qrcode"></div>
-  <p id="qr-url" class="description" style="margin-top: 10px;"></p>
+<!-- SEZIONE 6: QR code -->
+<section class = "card" id = "sezione-qr">
+  <h2> 6. Accesso rapido da smartphone </h2>
+  <p class = "description"> Inquadra il QR code con la fotocamera del telefono per aprire questa pagina direttamente. </p>
+  <div id = "qrcode"> </div>
+  <p id = "qr-url" class = "description" style = "margin-top: 10px;"> </p>
 </section>
 
     <!-- BOTTONI -->
-    <div class="buttons">
-      <button onclick="resetForm()">🔄 Reset</button>
-      <button onclick="stampaPDF()">🖨️ Stampa / Salva PDF</button>
+    <div class = "buttons">
+      <button onclick = "resetForm()"> 🔄 Reset </button>
+      <button onclick = "stampaPDF()"> 🖨️ Stampa / Salva PDF </button>
     </div>
 
   </main>
 
   <footer>
-    <p>Conforme al D.Lgs. 81/2008</p>
+    <p> Conforme al D.Lgs. 81/2008 </p>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="script.js"></script>
+  <script src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"> </script>
+  <script src = "script.js"> </script>
 </body>
 </html>
